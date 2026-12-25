@@ -1,0 +1,9 @@
+{
+  "install": "set -euo pipefail; if command -v uv >/dev/null 2>&1; then [ -x .venv/bin/python ] || uv venv .venv; uv pip install --python .venv/bin/python -e '.[dev]'; else [ -x .venv/bin/python ] || python3 -m venv .venv; .venv/bin/pip install -e '.[dev]'; fi; sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; VENV_BIN=\"$(pwd)/.venv/bin\"; grep -qxF \"export PATH=\\\"$VENV_BIN:\\$PATH\\\"\" ~/.bashrc || echo \"export PATH=\\\"$VENV_BIN:\\$PATH\\\"\" >> ~/.bashrc; (cd frontend && if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi && npm run build)",
+  "terminals": [
+    {
+      "name": "Vibe-Trading Server",
+      "command": ".venv/bin/vibe-trading serve --host 127.0.0.1 --port 8899"
+    }
+  ]
+}
